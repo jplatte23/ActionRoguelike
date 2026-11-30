@@ -5,20 +5,24 @@
 
 URogueActionSystemComponent::URogueActionSystemComponent()
 {
-
+	Attributes.MaxHealth = MaxHealth;
 }
 
 void URogueActionSystemComponent::ApplyHealthChange(float InValueChange)
 {
 	float OldHealth = Attributes.Health;
-	float MaxHealth = GetDefault<URogueActionSystemComponent>()->Attributes.Health;
 	
-	Attributes.Health = FMath::Clamp(Attributes.Health + InValueChange, 0.0f, MaxHealth);
+	Attributes.Health = FMath::Clamp(Attributes.Health + InValueChange, 0.0f, Attributes.MaxHealth);
 	
-	if (!FMath::IsNearlyZero(OldHealth, Attributes.Health))
+	if (!FMath::IsNearlyEqual(OldHealth, Attributes.Health))
 	{
 		OnHealthChanged.Broadcast(Attributes.Health, OldHealth);
 	}
 	
 	UE_LOG(LogTemp, Log, TEXT("New Health: %f, MaxHealth: %f"), Attributes.Health, MaxHealth);
+}
+
+bool URogueActionSystemComponent::IsFullHealth() const
+{
+	return FMath::IsNearlyEqual(Attributes.MaxHealth, Attributes.Health);
 }
