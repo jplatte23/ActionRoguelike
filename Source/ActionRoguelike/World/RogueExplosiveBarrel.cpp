@@ -16,6 +16,7 @@ ARogueExplosiveBarrel::ARogueExplosiveBarrel()
 	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>("StaticMeshComponent");
 	StaticMeshComponent->SetSimulatePhysics(true);
 	StaticMeshComponent->SetCollisionProfileName("Physics Actor");
+	StaticMeshComponent->SetCanEverAffectNavigation(false);
 	RootComponent = StaticMeshComponent;
 	
 	RadialForceComponent = CreateDefaultSubobject<URadialForceComponent>("RadialForceComponent");
